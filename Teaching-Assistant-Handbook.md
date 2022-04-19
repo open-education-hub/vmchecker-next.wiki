@@ -28,7 +28,7 @@ The private and public repositories must have the following structure:
 It is recommended to fork www.example.com/user/base-checker for a faster start.
 
 A typical assignment will have the above structure with the following files and folders of interest to teaching assistants:
-- **src/** - Here the student will develop his/hers solution according to the assignment's specification. Here, you can add a skeleton for the assignment.
+- **src/** - Here the student will develop their solution according to the assignment's specification. Here, you can add a skeleton for the assignment.
 - **local.sh** - A utility script used to check the assignment locally. It simulates a Gitlab pipeline.
 - **Dockerfile** - Used to build the docker image for the Gitlab pipeline. The following is an example that should satisfy most cases:
 ```
@@ -36,6 +36,7 @@ FROM jokeswar/base-ctl
 COPY ./checker ${CHECKER_DATA_DIRECTORY}
 ```
 **NOTE**: The **base-ctl** image is based on the ubuntu:20.04 image and has the following additional packages installed: build-essential and python3.
+
 **NOTE**: When the image is built the entire checker is copied into the docker image, to prevent the user from changing tests.
 
 - **.gitlab-ci.yml** - The definition of the pipeline. You **must** change the image used to the one you built.
@@ -65,8 +66,8 @@ Next, add a new VMChecker block in the current page by clicking on **Add a block
 
 Click on the gear and select **Configure VMChecker block**. Here you must fill in a couple of options for the **VMChecker settings** header:
 - Enable autograding of submissions - If you want the assignment to be automatically graded with the mark from the checker
-- Gitlab repository ID - The project ID of your private repository
-- Gitlab private token - The previously generated private access token
+- Gitlab repository ID - The [project ID](#21-find-the-project-id) of your private repository
+- Gitlab [private token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) - The previously generated private access token
 - Assignment - From the list select the assignment you want VMChecker to manage
 
 Save!
