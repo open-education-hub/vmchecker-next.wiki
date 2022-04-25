@@ -2,6 +2,13 @@
 - [2. Gitlab Setup](#2-gitlab-setup)
   - [2.1. Find the project ID](#21-find-the-project-id)
 - [3. Moodle Setup](#3-moodle-setup)
+- [4. Grading an assignment](#4-grading-an-assignment)
+  - [4.1. Download all submissions](#41-download-all-submissions)
+  - [4.2. Download grading worksheet](#42-download-grading-worksheet)
+  - [4.3. Import grades](#43-import-grades)
+- [5. Utilities](#5-utilities)
+  - [5.1. Test your assignment](#51-test-your-assignment)
+  - [5.2. Resubmit](#52-resubmit)
 
 # 1. Introduction
 
@@ -46,6 +53,7 @@ COPY ./checker ${CHECKER_DATA_DIRECTORY}
 **NOTE**: You will need to generate an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) that will allow VMChecker to access Gitlab's API. Also, the project ID for the private repository is needed.
 
 ## 2.1. Find the project ID
+
 1. Go to your project page
 2. The ID is found under the project name
 
@@ -60,7 +68,7 @@ First, set up a Moodle [assignment](https://docs.moodle.org/311/en/Assignment_ac
 - Submission types &rarr; Accepted file types &rarr; zip
 - Feedback types &rarr; Offline grading worksheet &rarr; true (enables feedback download)
 
-Next, add a new VMChecker block in the current page by clicking on **Add a block** and selecting **VMChecker block** from the list.
+Next, add a new VMChecker block on the current page by clicking on **Add a block** and selecting **VMChecker block** from the list.
 
 ![add_block](https://user-images.githubusercontent.com/24795454/164005615-a502d467-887a-40b9-8bd9-9a5a473a2f76.png)
 
@@ -70,5 +78,47 @@ Click on the gear and select **Configure VMChecker block**. Here you must fill i
 - Gitlab [private token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) - The previously generated private access token
 - Assignment - From the list select the assignment you want VMChecker to manage
 
+**WARNING**: There is a one-to-one relationship between and assignment and a VMChecker block. Make sure there is **only one** VMChecker block per assignment.
+
 Save!
 
+# 4. Grading an assignment
+
+## 4.1. Download all submissions
+
+1. Go to the course page on Moodle
+2. Click on the assignment
+3. Click on the gear and from the drop down select **Download all submissions**
+
+![download_all](https://user-images.githubusercontent.com/24795454/165136031-2bfaa0b1-4cdd-46e8-bd72-45435235e2e2.png)
+
+**NOTE**: If you do not have permissions, the assignment page will show the upload form only.
+
+## 4.2. Download grading worksheet
+
+1. Go to the course page on Moodle
+2. Click on the assignment
+3. Click on **View all submissions**
+4. From grading action select **Dowload grading worksheet**
+
+![download_worksheet](https://user-images.githubusercontent.com/24795454/165139873-eb8bc93f-9814-43a7-a926-83c1d0320ccb.png)
+
+**NOTE**: You can grade submissions and give feedback in the donwloaded csv.
+
+## 4.3. Import grades
+
+1. Go to the course page on Moodle
+2. Click on the assignment
+3. Click on **View all submissions**
+4. From grading action select **Upload grading worksheet**
+
+![upload_worksheet](https://user-images.githubusercontent.com/24795454/165139881-5fcc1496-1cf4-4fa7-bf32-4cf14d3108d6.png)
+
+5. Upload the worksheet downloaded previously
+6. After you preview the changes click **Confirm**
+
+# 5. Utilities
+
+## 5.1. Test your assignment
+
+## 5.2. Resubmit
