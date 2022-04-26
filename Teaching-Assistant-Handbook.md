@@ -86,6 +86,8 @@ Save!
 
 # 4. Test your assignment
 
+After the setup is done, switch to the student test account and upload your submission. After a couple of minutes, your submission will run on the Gitlab CI. You can check your [private repository](#53-check-a-submission-on-gitlab). When the pipeline is finished the trace will be set as feedback for your assignment. If autograding is enabled, your submission will also be marked.
+
 # 5. Grading an assignment
 
 ## 5.1. Download all submissions
