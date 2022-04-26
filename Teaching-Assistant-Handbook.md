@@ -2,13 +2,15 @@
 - [2. Gitlab Setup](#2-gitlab-setup)
   - [2.1. Find the project ID](#21-find-the-project-id)
 - [3. Moodle Setup](#3-moodle-setup)
-- [4. Grading an assignment](#4-grading-an-assignment)
-  - [4.1. Download all submissions](#41-download-all-submissions)
-  - [4.2. Download grading worksheet](#42-download-grading-worksheet)
-  - [4.3. Import grades](#43-import-grades)
-- [5. Utilities](#5-utilities)
-  - [5.1. Test your assignment](#51-test-your-assignment)
-  - [5.2. Resubmit](#52-resubmit)
+- [4. Test your assignment](#4-test-your-assignment)
+- [5. Grading an assignment](#5-grading-an-assignment)
+  - [5.1. Download all submissions](#51-download-all-submissions)
+  - [5.2. Download grading worksheet](#52-download-grading-worksheet)
+  - [5.3. Check a submission on Gitlab](#53-check-a-submission-on-gitlab)
+  - [5.4. Import grades](#54-import-grades)
+- [6. VMChecker block](#6-vmchecker-block)
+  - [6.1. Recheck submission for ...](#61-recheck-submission-for-)
+  - [6.2. Recheck all](#62-recheck-all)
 
 # 1. Introduction
 
@@ -78,34 +80,52 @@ Click on the gear and select **Configure VMChecker block**. Here you must fill i
 - Gitlab [private token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) - The previously generated private access token
 - Assignment - From the list select the assignment you want VMChecker to manage
 
-**WARNING**: There is a one-to-one relationship between and assignment and a VMChecker block. Make sure there is **only one** VMChecker block per assignment.
+**WARNING**: There is a one-to-one relationship between an assignment and a VMChecker block. Make sure there is **only one** VMChecker block per assignment.
 
 Save!
 
-# 4. Grading an assignment
+# 4. Test your assignment
 
-## 4.1. Download all submissions
+# 5. Grading an assignment
+
+## 5.1. Download all submissions
 
 1. Go to the course page on Moodle
 2. Click on the assignment
-3. Click on the gear and from the drop down select **Download all submissions**
+3. Click on the gear and from the drop-down select **Download all submissions**
 
 ![download_all](https://user-images.githubusercontent.com/24795454/165136031-2bfaa0b1-4cdd-46e8-bd72-45435235e2e2.png)
 
 **NOTE**: If you do not have permissions, the assignment page will show the upload form only.
 
-## 4.2. Download grading worksheet
+## 5.2. Download grading worksheet
 
 1. Go to the course page on Moodle
 2. Click on the assignment
 3. Click on **View all submissions**
-4. From grading action select **Dowload grading worksheet**
+4. From grading action select **Download grading worksheet**
 
 ![download_worksheet](https://user-images.githubusercontent.com/24795454/165139873-eb8bc93f-9814-43a7-a926-83c1d0320ccb.png)
 
-**NOTE**: You can grade submissions and give feedback in the donwloaded csv.
+**NOTE**: You can grade submissions and give feedback in the downloaded CSV.
 
-## 4.3. Import grades
+## 5.3. Check a submission on Gitlab
+
+To check the pipeline of a certain student, go to the assignment's private repository on Gitlab. From the menu on the left select **Repository** &rarr; **Branches**. Every student submission has a separate branch of the following format ```${username}-${year}-${month}-${day}-${hour}-${minute}-${second}-${uuid}```. Using the search bar, look for the desired submission.
+
+![branches](https://user-images.githubusercontent.com/24795454/165287222-68f7bd0d-1622-4b43-b268-e04a5cd3cd75.png)
+
+To check the user code click on the branch name and check the **src** folder.
+
+If you want to see the pipeline output, click on the pipeline status icon.
+
+![pipeline_select](https://user-images.githubusercontent.com/24795454/165287255-b50a7fef-b37d-4df8-9fd8-9cc73e8ea827.png)
+
+Next, click on **Jobs** and select the first job ID.
+
+![jobs](https://user-images.githubusercontent.com/24795454/165121389-9f554fb3-9e23-4923-87cc-5177f91295ec.png)
+
+## 5.4. Import grades
 
 1. Go to the course page on Moodle
 2. Click on the assignment
@@ -117,8 +137,18 @@ Save!
 5. Upload the worksheet downloaded previously
 6. After you preview the changes click **Confirm**
 
-# 5. Utilities
+# 6. VMChecker block
 
-## 5.1. Test your assignment
+## 6.1. Recheck submission for ...
 
-## 5.2. Resubmit
+In the VMChecker block for the desired assignment select **Recheck submission for ...**, as action. Search in the list for the student, you can use the search bar for a faster lookup. Finally press **Run action**.
+
+**NOTE**: Only students that have submitted their assignments will be found on the list.
+
+![recheck_for](https://user-images.githubusercontent.com/24795454/165276403-5577d4cd-9f96-4f06-88a9-92b0a203de01.png)
+
+## 6.2. Recheck all
+
+In the VMChecker block for the desired assignment select **Recheck all submissions**, as action, and press **Run action**. All students that have submitted their homework will have their last submission rechecked.
+
+![recheck_all](https://user-images.githubusercontent.com/24795454/165276413-04b24be0-f91e-4ad6-a668-f3e9bfdfa20d.png)
