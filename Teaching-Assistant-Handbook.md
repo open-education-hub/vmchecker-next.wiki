@@ -86,7 +86,11 @@ Save!
 
 # 4. Test your assignment
 
-After the setup is done, switch to the student test account and upload your submission. After a couple of minutes, your submission will run on the Gitlab CI. You can check your [private repository](#53-check-a-submission-on-gitlab). When the pipeline is finished the trace will be set as feedback for your assignment. If autograding is enabled, your submission will also be marked.
+After the setup is done, change your role to **Student**, by clicking on your avatar icon and selecting **Switch role to...**, and clicking on **Student**. 
+
+![change_role](https://user-images.githubusercontent.com/24795454/165569306-21476cb9-dbe5-4129-9639-52a1a3ed678b.png)
+
+Finally, upload your submission. After a couple of minutes, your submission will run on the Gitlab CI. You can check your [private repository](#53-check-a-submission-on-gitlab). When the pipeline is finished the trace will be set as feedback for your assignment. If autograding is enabled, your submission will also be marked.
 
 # 5. Grading an assignment
 
