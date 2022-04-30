@@ -5,7 +5,6 @@
   - [3.2. Submitting an assignment](#32-submitting-an-assignment)
   - [3.3. Find the project ID](#33-find-the-project-id)
 - [4. Develop locally](#4-develop-locally)
-  - [4.1. Find the project ID](#41-find-the-project-id)
 
 # 1. Repository structure
 
@@ -52,13 +51,17 @@ Next, click on **Jobs** and select the first job ID.
 
 ## 3.2. Submitting an assignment
 
-To submit an assignment that was solved using Gitlab an **access token** and a [**project ID**]((#32-find-the-project-id)) are required.
-
-Create an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token).
+To submit an assignment that was solved using Gitlab you will require an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) and the [project ID]((#32-find-the-project-id)) of your repository.
 
 **NOTE**: The access scopes for the token are: **api** and **read_api**.
 
 **NOTE**: Make sure to store the access token after creating it. Once the page is closed you will **not** be able to retrieve the token.
+
+![access_token](https://user-images.githubusercontent.com/24795454/166115083-3d518902-728a-4e55-bc11-0b10d7cd3b20.png)
+
+Finally, go to the course's page on Moodle and fill in the VMChecker block's form, for your assignment, with the access token and project id then click submit. After a short time, your assignment will have the checker output and an archive with the files found in the **/src** folder of your repository.
+
+![student_fillin](https://user-images.githubusercontent.com/24795454/166113854-346ee326-1d03-4fc5-a2db-9f0cb57aeab7.png)
 
 ## 3.3. Find the project ID
 
@@ -71,5 +74,4 @@ Finally, go to your course on Moodle, fill in the token and the project ID, and 
 
 # 4. Develop locally
 
-## 4.1. Find the project ID
 Archive all the files found in your **src/** directory and upload them to the correct assignment on Moodle. After the submission is checked, the checker output will be added as teacher feedback
