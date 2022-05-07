@@ -74,4 +74,4 @@ Finally, go to your course on Moodle, fill in the token and the project ID, and 
 
 # 4. Develop locally
 
-Archive all the files found in your **src/** directory and upload them to the correct assignment on Moodle. After the submission is checked, the checker output will be added as teacher feedback
+Archive all the files found in your **src/** directory, on the **master** branch, and upload them to the correct assignment on Moodle. After the submission is checked, the checker output will be added as teacher feedback
