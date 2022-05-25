@@ -1,6 +1,7 @@
 - [1. Introduction](#1-introduction)
 - [2. Gitlab Setup](#2-gitlab-setup)
-  - [2.1. Find the project ID](#21-find-the-project-id)
+  - [2.1. Disable Merge Requests for the public repository](#21-disable-merge-requests-for-the-public-repository)
+  - [2.2. Find the project ID](#22-find-the-project-id)
 - [3. Moodle Setup](#3-moodle-setup)
 - [4. Test your assignment](#4-test-your-assignment)
 - [5. Grading an assignment](#5-grading-an-assignment)
@@ -54,7 +55,16 @@ COPY ./checker ${CHECKER_DATA_DIRECTORY}
 
 **NOTE**: You will need to generate an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) that will allow VMChecker to access Gitlab's API. Also, the project ID for the private repository is needed.
 
-## 2.1. Find the project ID
+## 2.1. Disable Merge Requests for the public repository
+
+To avoid the possibility of students accidentally sharing their solution, **Merge Requests** for the public repository must be disabled. To do that:
+1. Go to your public project page
+2. On the left panel under **Settings** select **General**
+3. Under the **Visibility, project features, permissions** disable **Merge Requests**.
+
+![mr_disable](https://user-images.githubusercontent.com/24795454/170046159-4a45db7a-1a52-48d1-905f-662d0287badf.png)
+
+## 2.2. Find the project ID
 
 1. Go to your project page
 2. The ID is found under the project name
@@ -86,11 +96,7 @@ Save!
 
 # 4. Test your assignment
 
-After the setup is done, change your role to **Student**, by clicking on your avatar icon and selecting **Switch role to...**, and clicking on **Student**. 
-
-![change_role](https://user-images.githubusercontent.com/24795454/165569306-21476cb9-dbe5-4129-9639-52a1a3ed678b.png)
-
-Finally, upload your submission. After a couple of minutes, your submission will run on the Gitlab CI. You can check your [private repository](#53-check-a-submission-on-gitlab). When the pipeline is finished the trace will be set as feedback for your assignment. If autograding is enabled, your submission will also be marked.
+After the setup is done, switch to the student test account and upload your submission. After a couple of minutes, your submission will run on the Gitlab CI. You can check your [private repository](#53-check-a-submission-on-gitlab). When the pipeline is finished the trace will be set as feedback for your assignment. If autograding is enabled, your submission will also be marked.
 
 # 5. Grading an assignment
 
