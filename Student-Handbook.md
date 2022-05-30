@@ -37,7 +37,7 @@ Developing through Gitlab is the recommended way as you will have the opportunit
 
 ## 3.1. Checking the CI
 
-After each git commit a pipeline, with a single job, will be scheduled. It will run the checker using the latest version of your homework.
+After each ```git commit``` a pipeline, with a single job, will be scheduled. It will run the checker using the latest version of your homework.
 
 You can find the current and historical pipeline runs under your project’s CI/CD &rarr; Pipelines page. More on Gitlab's pipelines [here](https://docs.gitlab.com/ee/ci/pipelines/).
 
@@ -72,6 +72,8 @@ Finally, go to the course's page on Moodle and fill in the VMChecker block's for
 
 Finally, go to your course on Moodle, fill in the token and the project ID, and click Submit. Moodle will archive all the files found in your **src/** directory, run them through the Gitlab pipeline and then grade your assignment. The checker output will be added as teacher feedback.
 
+**NOTE**: Do **NOT** create a merge request from your fork with your solution.
+
 # 4. Develop locally
 
-Archive all the files found in your **src/** directory, on the **master** branch, and upload them to the correct assignment on Moodle. After the submission is checked, the checker output will be added as teacher feedback
+Archive all the files found in your **src/** directory and upload them to the correct assignment on Moodle. After the submission is checked, the checker output will be added as teacher feedback
