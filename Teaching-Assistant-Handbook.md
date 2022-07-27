@@ -1,7 +1,8 @@
 - [1. Introduction](#1-introduction)
 - [2. Gitlab Setup](#2-gitlab-setup)
   - [2.1. Disable Merge Requests for the public repository](#21-disable-merge-requests-for-the-public-repository)
-  - [2.2. Find the project ID](#22-find-the-project-id)
+  - [2.2. Set up a CD pipeline for the checker image](#22-set-up-a-cd-pipeline-for-the-checker-image)
+  - [2.3. Find the project ID](#23-find-the-project-id)
 - [3. Moodle Setup](#3-moodle-setup)
 - [4. Test your assignment](#4-test-your-assignment)
 - [5. Grading an assignment](#5-grading-an-assignment)
@@ -35,7 +36,7 @@ The private and public repositories must have the following structure:
     └── skel.c
 ```
 
-It is recommended to fork www.example.com/user/base-checker for a faster start.
+It is recommended to fork https://gitlab.com/Jokeswar/vmchecker-next-assignment for a faster start.
 
 A typical assignment will have the above structure with the following files and folders of interest to teaching assistants:
 - **src/** - Here the student will develop their solution according to the assignment's specification. Here, you can add a skeleton for the assignment.
@@ -64,7 +65,13 @@ To avoid the possibility of students accidentally sharing their solution, **Merg
 
 ![mr_disable](https://user-images.githubusercontent.com/24795454/170046159-4a45db7a-1a52-48d1-905f-662d0287badf.png)
 
-## 2.2. Find the project ID
+## 2.2. Set up a CD pipeline for the checker image
+
+Set up the **BUILD_DOCKER_IMAGE** [pipeline environment variable](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project) to **true** for your public repository. Each time a new commit is made to the repository a new Docker image build will be triggered. The image will be uploaded to Gitlab's own Docker registry.
+
+In **.gitlab-ci.yml** set the image name for the **checker** step to **registry.gitlab.cs.pub.ro/:group-name/:project-name** (e.g: registry.gitlab.cs.pub.ro/ASC/TEMA-3-Public).
+
+## 2.3. Find the project ID
 
 1. Go to your project page
 2. The ID is found under the project name
