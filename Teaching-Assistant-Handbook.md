@@ -2,6 +2,8 @@
 - [2. Gitlab Setup](#2-gitlab-setup)
   - [2.1. Disable Merge Requests for the public repository](#21-disable-merge-requests-for-the-public-repository)
   - [2.2. Set up a CD pipeline for the checker image](#22-set-up-a-cd-pipeline-for-the-checker-image)
+    - [2.2.1. Build the checker image trough Gitlab Pipelines](#221-build-the-checker-image-trough-gitlab-pipelines)
+    - [2.2.2. Build the checker image manually](#222-build-the-checker-image-manually)
   - [2.3. Find the project ID](#23-find-the-project-id)
 - [3. Moodle Setup](#3-moodle-setup)
 - [4. Test your assignment](#4-test-your-assignment)
@@ -67,9 +69,22 @@ To avoid the possibility of students accidentally sharing their solution, **Merg
 
 ## 2.2. Set up a CD pipeline for the checker image
 
+In **.gitlab-ci.yml** set the image name for the **checker** step to **registry.gitlab.cs.pub.ro/\<group-name\>/\<project-name\>:\<tag\>** (e.g: registry.gitlab.cs.pub.ro/ASC/TEMA-3-Public:latest).
+
+### 2.2.1. Build the checker image trough Gitlab Pipelines
+
 Set up the **BUILD_DOCKER_IMAGE** [pipeline environment variable](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project) to **true** for your public repository. Each time a new commit is made to the repository a new Docker image build will be triggered. The image will be uploaded to Gitlab's own Docker registry.
 
-In **.gitlab-ci.yml** set the image name for the **checker** step to **registry.gitlab.cs.pub.ro/:group-name/:project-name** (e.g: registry.gitlab.cs.pub.ro/ASC/TEMA-3-Public).
+### 2.2.2. Build the checker image manually
+
+```bash
+./local.sh docker build
+./local.sh docker push --user "$GITLAB_USERNAME" --token "$GITLAB_ACCESS_TOKEN"
+```
+
+To create a **GITLAB_ACCESS_TOKEN** access token follow the [documentation on Gitlab](https://docs.gitlab.com/ee/user/packages/container_registry/#authenticate-by-using-gitlab-cicd).
+
+For more information on **local.sh** run ```./local.sh -h```.
 
 ## 2.3. Find the project ID
 
