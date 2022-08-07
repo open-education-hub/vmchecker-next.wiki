@@ -29,7 +29,7 @@ A typical assignment will have the above structure with the following files and 
 
 **Prerequisites**: [Docker](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script) installed on the system and available to the user.
 
-Simply run ```./local.sh```. It will build a local image that will run the checker in an environment similar to a Gitlab pipeline.
+Simply run ```./local.sh checker```. It will build a local image that will run the checker in an environment similar to a Gitlab pipeline.
 
 # 3. Develop through Gitlab
 
