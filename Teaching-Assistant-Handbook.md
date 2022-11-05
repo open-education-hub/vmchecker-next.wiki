@@ -54,7 +54,20 @@ COPY ./checker ${CHECKER_DATA_DIRECTORY}
 
 - **.gitlab-ci.yml** - The definition of the pipeline. You **must** change the image used to the one you built.
 - **checker/** - The checker directory.
-- **checker/checker.sh** - The entry point of the checker.
+- **checker/checker.sh** - The entry point of the checker. When execution is passed to this script, the **current working directory** is set to the **checker/** folder.
+
+**NOTE**: In order for VMChecker Next to be able to grade the assignment it will look for the last string that matches the following regex: `Total:\ *([0-9]+)` (the grade must be an integer).
+
+Valid format:
+```
+              Total:100/100
+              Total:    0/100
+Total:50/100
+```
+Invalid format:
+```
+              Total: 55.37/100       # the grade will be set as 55, not 55.37 on Moodle
+```
 
 **NOTE**: You will need to generate an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) that will allow VMChecker to access Gitlab's API. Also, the project ID for the private repository is needed.
 
@@ -119,6 +132,21 @@ Save!
 # 4. Test your assignment
 
 After the setup is done, switch to the student test account and upload your submission. After a couple of minutes, your submission will run on the Gitlab CI. You can check your [private repository](#53-check-a-submission-on-gitlab). When the pipeline is finished the trace will be set as feedback for your assignment. If autograding is enabled, your submission will also be marked.
+
+
+**NOTE**: On Moodle, the feeback string will be computed from the trace found on Gitlab pipeline, and will be the content between the start of the checker string mark (i.e. **VMCHECKER_TRACE_CLEANUP**) and the string that gardes the assignment.
+```
+<Pipeline output>
+VMCHECKER_TRACE_CLEANUP
+Test 1....0              ---|
+.                           |
+.                           |
+.                           |   This will be the feedback for the student assignemnt.
+Test n...0                  |
+                            |
+    Total 0/100          ---|
+<some more Pipeline output>
+```
 
 # 5. Grading an assignment
 
