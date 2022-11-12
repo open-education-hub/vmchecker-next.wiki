@@ -38,7 +38,7 @@ The private and public repositories must have the following structure:
     └── skel.c
 ```
 
-It is recommended to fork https://gitlab.com/Jokeswar/vmchecker-next-assignment for a faster start.
+It is recommended to fork https://gitlab.cs.pub.ro/daniel.baruta1/vmchecker-next-assignment for a faster start.
 
 A typical assignment will have the above structure with the following files and folders of interest to teaching assistants:
 - **src/** - Here the student will develop their solution according to the assignment's specification. Here, you can add a skeleton for the assignment.
