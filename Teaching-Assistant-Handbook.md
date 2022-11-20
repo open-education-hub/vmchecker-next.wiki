@@ -111,7 +111,7 @@ For more information on **local.sh** run ```./local.sh -h```.
 First, set up a Moodle [assignment](https://docs.moodle.org/311/en/Assignment_activity) with the following additional settings:
 - Submission types &rarr; Submission types &rarr; File submissions
 - Submission types &rarr; Maximum number of uploaded files &rarr; 1
-- Submission types &rarr; Maximum submission size &rarr; 50kb
+- Submission types &rarr; Maximum submission size &rarr; 50kb (The **maximum** submission size of VMChecker Next is **7.5 MB**)
 - Submission types &rarr; Accepted file types &rarr; zip
 - Feedback types &rarr; Offline grading worksheet &rarr; true (enables feedback download)
 
