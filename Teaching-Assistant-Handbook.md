@@ -18,7 +18,14 @@
 
 # 1. Introduction
 
-To set up an assignment, you must create a private repository on Gitlab where the submissions will be checked and a public one from where the students can fork their own private repositories. Also, a special block must be added at the course page level on Moodle that will handle the pulling of data from Gitlab.
+VMchecker next is a new type of homework testing environment. It makes it so a student and a teacher can both use the same infrastructure in order to test a homework with minimal input.
+
+When you want to add a new assignment to VMchecker next you will need to have the following components ready:
+
+* a private homework repository, based on which homeworks will be tested against. This repository will have to remain private, as homeworks are tested by creating a new branch for each submission through Moodle;
+* a public repository that is a mirror of the private repository which can be forked privately by students in order test their homework using the same scripts and containers as on Moodle;
+* a Moodle assignment where students will have to upload their homework;
+* a Moodle VMchecker block where TAs can configure the plugin that controls homework checking.
 
 # 2. Gitlab Setup
 
@@ -52,8 +59,8 @@ COPY ./checker ${CHECKER_DATA_DIRECTORY}
 
 **NOTE**: When the image is built the entire checker is copied into the docker image, to prevent the user from changing tests.
 
-- **.gitlab-ci.yml** - The definition of the pipeline. You **must** change the image used to the one you built.
-- **checker/** - The checker directory.
+- **.gitlab-ci.yml** - The definition of the pipeline. You **must** change the image used to the one you built;
+- **checker/** - The checker directory;
 - **checker/checker.sh** - The entry point of the checker. When execution is passed to this script, the **current working directory** is set to the **checker/** folder.
 
 **NOTE**: In order for VMChecker Next to be able to grade the assignment it will look for the last string that matches the following regex: `Total:\ *([0-9]+)` (the grade must be an integer).
@@ -69,7 +76,12 @@ Invalid format:
               Total: 55.37/100       # the grade will be set as 55, not 55.37 on Moodle
 ```
 
-**NOTE**: You will need to generate an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) that will allow VMChecker to access Gitlab's API. Also, the project ID for the private repository is needed.
+**NOTE**: You will need to generate a [project access token](https://docs.gitlab.com/ee/user/project/settings/project_access_tokens.html#create-a-project-access-token) that will allow VMChecker to access Gitlab's API. You will need to give the token acces to `api`, `read_api`, `read_registry`, `write_registry`, `read_repository`, `write_repository`. Also, the project ID for the private repository is needed.
+
+### First changes needed ###
+
+1. Change the `DEFAULT_IMAGE_NAME` with the name of the public repository of your homework in the format `groupname/projectname`. This variable is found in the [`local.sh` script](https://gitlab.cs.pub.ro/vmchecker/vmchecker-next-assignment/-/blob/master/local.sh#L12)
+2. Change the image used to the same name set as above in the `.gitlab-ci.yml` file on [line 29](https://gitlab.cs.pub.ro/vmchecker/vmchecker-next-assignment/-/blob/master/.gitlab-ci.yml#L29)
 
 ## 2.1. Disable Merge Requests for the public repository
 
@@ -82,9 +94,9 @@ To avoid the possibility of students accidentally sharing their solution, **Merg
 
 ## 2.2. Set up a CD pipeline for the checker image
 
-In **.gitlab-ci.yml** set the image name for the **checker** step to **registry.gitlab.cs.pub.ro/\<group-name\>/\<project-name\>:\<tag\>** (e.g: registry.gitlab.cs.pub.ro/ASC/TEMA-3-Public:latest).
+In **.gitlab-ci.yml** set the image name for the **checker** step to **registry.gitlab.cs.pub.ro/\<group-name\>/\<project-name\>:\<tag\>** (e.g: gitlab.cs.pub.ro:5050/ASC/TEMA-3-Public:latest).
 
-### 2.2.1. Build the checker image trough Gitlab Pipelines
+### 2.2.1. Build the checker image using Gitlab Pipelines
 
 Set up the **BUILD_DOCKER_IMAGE** [pipeline environment variable](https://docs.gitlab.com/ee/ci/variables/#add-a-cicd-variable-to-a-project) to **true** for your public repository. Each time a new commit is made to the repository a new Docker image build will be triggered. The image will be uploaded to Gitlab's own Docker registry.
 
