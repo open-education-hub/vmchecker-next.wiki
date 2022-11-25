@@ -51,7 +51,7 @@ Next, click on **Jobs** and select the first job ID.
 
 ## 3.2. Submitting an assignment
 
-To submit an assignment that was solved using Gitlab you will require an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) and the [project ID]((#32-find-the-project-id)) of your repository.
+To submit an assignment that was solved using Gitlab you will require an [access token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token), the branch name from where you want to retrieve your sources and the [project ID]((#32-find-the-project-id)) of your repository.
 
 **NOTE**: The access scopes for the token are: **api** and **read_api**.
 
@@ -61,7 +61,7 @@ To submit an assignment that was solved using Gitlab you will require an [access
 
 Finally, go to the course's page on Moodle and fill in the VMChecker block's form, for your assignment, with the access token and project id then click submit. After a short time, your assignment will have the checker output and an archive with the files found in the **/src** folder of your repository.
 
-![student_fillin](https://user-images.githubusercontent.com/24795454/166113854-346ee326-1d03-4fc5-a2db-9f0cb57aeab7.png)
+![student_fillin](https://user-images.githubusercontent.com/24795454/204032078-4ecd0eda-d4b6-498d-be18-0061fbc6eec1.png)
 
 ## 3.3. Find the project ID
 
