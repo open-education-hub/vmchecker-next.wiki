@@ -135,6 +135,7 @@ Click on the gear and select **Configure VMChecker block**. Here you must fill i
 - Enable autograding of submissions - If you want the assignment to be automatically graded with the mark from the checker
 - Gitlab repository ID - The [project ID](#21-find-the-project-id) of your private repository
 - Gitlab [private token](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html#create-a-personal-access-token) - The previously generated private access token
+- Gitlab branch - The parent branch name from which student branches will have their changes merged and tested in the private repository
 - Assignment - From the list select the assignment you want VMChecker to manage
 
 **WARNING**: There is a one-to-one relationship between an assignment and a VMChecker block. Make sure there is **only one** VMChecker block per assignment.
