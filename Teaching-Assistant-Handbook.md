@@ -18,12 +18,12 @@
 
 # 1. Introduction
 
-VMchecker next is a new type of homework testing environment. It makes it so a student and a teacher can both use the same infrastructure in order to test a homework with minimal input.
+VMchecker next is a new type of homework testing environment. It makes it so a student and a teacher can both use the same infrastructure in order to test homework with minimal input.
 
 When you want to add a new assignment to VMchecker next you will need to have the following components ready:
 
-* a private homework repository, based on which homeworks will be tested against. This repository will have to remain private, as homeworks are tested by creating a new branch for each submission through Moodle;
-* a public repository that is a mirror of the private repository which can be forked privately by students in order test their homework using the same scripts and containers as on Moodle;
+* a private assignment repository, based on which the homework will be tested. This repository will have to remain private, as assignments are tested by creating a new branch for each submission through Moodle;
+* a public repository that is a mirror of the private repository which can be forked privately by students in order to test their homework using the same scripts and containers as on Moodle;
 * a Moodle assignment where students will have to upload their homework;
 * a Moodle VMchecker block where TAs can configure the plugin that controls homework checking.
 
@@ -147,17 +147,18 @@ Save!
 After the setup is done, switch to the student test account and upload your submission. After a couple of minutes, your submission will run on the Gitlab CI. You can check your [private repository](#53-check-a-submission-on-gitlab). When the pipeline is finished the trace will be set as feedback for your assignment. If autograding is enabled, your submission will also be marked.
 
 
-**NOTE**: On Moodle, the feeback string will be computed from the trace found on Gitlab pipeline, and will be the content between the start of the checker string mark (i.e. **VMCHECKER_TRACE_CLEANUP**) and the string that gardes the assignment.
+**NOTE**: On Moodle, the feedback string will be computed from the trace found on the Gitlab pipeline, and will be the first 300 lines of the content between the start of the checker string mark (i.e. **<VMCK_NEXT_BEGIN>**) and the end string mark (i.e. **<VMCK_NEXT_END>**).
 ```
 <Pipeline output>
-VMCHECKER_TRACE_CLEANUP
+<VMCK_NEXT_BEGIN>
 Test 1....0              ---|
 .                           |
 .                           |
-.                           |   This will be the feedback for the student assignemnt.
+.                           |   This will be the feedback for the student assignment.
 Test n...0                  |
                             |
     Total 0/100          ---|
+<VMCK_NEXT_END>
 <some more Pipeline output>
 ```
 
@@ -171,7 +172,7 @@ Test n...0                  |
 
 ![download_all](https://user-images.githubusercontent.com/24795454/165136031-2bfaa0b1-4cdd-46e8-bd72-45435235e2e2.png)
 
-**NOTE**: If you do not have permissions, the assignment page will show the upload form only.
+**NOTE**: If you do not have permission, the assignment page will show the upload form only.
 
 ## 5.2. Download grading worksheet
 
