@@ -52,10 +52,10 @@ A typical assignment will have the above structure with the following files and 
 - **local.sh** - A utility script used to check the assignment locally. It simulates a Gitlab pipeline.
 - **Dockerfile** - Used to build the docker image for the Gitlab pipeline. The following is an example that should satisfy most cases:
 ```
-FROM jokeswar/base-ctl
+FROM ghcr.io/open-education-hub/vmcheker-next-base-image/base-container:latest
 COPY ./checker ${CHECKER_DATA_DIRECTORY}
 ```
-**NOTE**: The **base-ctl** image is based on the ubuntu:20.04 image and has the following additional packages installed: build-essential and python3.
+**NOTE**: The **vmcheker-next-base-image/base-container** image is based on the ubuntu:20.04 image and has the following additional packages installed: build-essential and python3.
 
 **NOTE**: When the image is built the entire checker is copied into the docker image, to prevent the user from changing tests.
 
